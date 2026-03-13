@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <h1 class="app-title">My Todo App</h1>
+
+    <div class="add-form">
+      <input type="text" id="todo-input" placeholder="Enter a new task..." />
+      <button id="submit-btn">Submit</button>
+    </div>
+
+    <div class="lists-container">
+      <!-- Pending -->
+      <div class="list-panel" id="pending-panel">
+        <h2 class="panel-title">Pending Tasks</h2>
+        <ul class="todo-list" id="pending-list"></ul>
+      </div>
+
+      <!-- Completed -->
+      <div class="list-panel" id="completed-panel">
+        <h2 class="panel-title">Completed Tasks</h2>
+        <ul class="todo-list" id="completed-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="model.js"></script>
+  <script src="view.js"></script>
+  <script src="controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f0f0;
+  color: #333;
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+/* === App Wrapper === */
+.app-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === Title === */
+.app-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #222;
+  letter-spacing: 1px;
+}
+
+/* === Add Form === */
+.add-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.add-form input[type="text"] {
+  width: 360px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  background: #fff;
+}
+
+.add-form input[type="text"]:focus {
+  border-color: #5a7dc7;
+  box-shadow: 0 0 0 2px rgba(90,125,199,0.2);
+}
+
+.add-form button {
+  padding: 10px 22px;
+  font-size: 1rem;
+  background-color: #5a7dc7;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-form button:hover {
+  background-color: #4a6ab0;
+}
+
+/* === Lists Container === */
+.lists-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* === List Panel === */
+.list-panel {
+  flex: 1;
+  background-color: #e8e8e8;
+  border-radius: 8px;
+  padding: 20px;
+  min-height: 300px;
+}
+
+.panel-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #222;
+}
+
+/* === Todo List === */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* === Todo Item === */
+.todo-item {
+  display: flex;
+  align-items: center;
+  background-color: #d9d9d9;
+  border-radius: 4px;
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+/* Arrow button (left side for completed) */
+.btn-arrow {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #5a9e5a;
+  color: white;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-arrow:hover {
+  background-color: #4a8a4a;
+}
+
+/* Todo title text (grows to fill space) */
+.todo-title {
+  flex: 1;
+  font-size: 0.95rem;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* Inline edit input */
+.todo-title-input {
+  flex: 1;
+  font-size: 0.95rem;
+  text-align: center;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  padding: 3px 8px;
+  background: #fff;
+  outline: none;
+}
+
+/* Edit button */
+.btn-edit {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #5a7dc7;
+  color: white;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background-color: #4a6ab0;
+}
+
+/* Delete button */
+.btn-delete {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #c75a5a;
+  color: white;
+  transition: background 0.2s;
+}
+
+.btn-delete:hover {
+  background-color: #b04a4a;
+}
+
+/* Pending items: arrow on the RIGHT */
+#pending-list .todo-item {
+  flex-direction: row;
+}
+
+/* Completed items: arrow on the LEFT */
+#completed-list .todo-item {
+  flex-direction: row;
+}
+
+/* Loading / empty state */
+.list-message {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  padding: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .lists-container {
+    flex-direction: column;
+  }
+  .add-form input[type="text"] {
+    width: 220px;
+  }
+}

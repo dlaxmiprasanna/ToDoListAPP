@@ -9,6 +9,12 @@ const Model = (() => {
   // Local in-memory state
   let todos = [];
 
+  // Generate a unique local ID to avoid collisions when the
+  // remote API reuses the same ID for multiple created items.
+  function generateId() {
+    return Date.now() + Math.floor(Math.random() * 1000000);
+  }
+
   // ── Getters ──────────────────────────────────────────────
 
   function getAll() {
@@ -52,10 +58,10 @@ const Model = (() => {
     if (!response.ok) throw new Error('Failed to add todo');
     const newTodo = await response.json();
 
-    // dummyjson returns the new todo – add it locally
-    // Use a local unique ID to avoid server ID collisions
+    // Always use a unique local ID so multiple added items
+    // never share the same ID value.
     const localTodo = {
-      id: newTodo.id || Date.now(),
+      id: generateId(),
       todo: newTodo.todo || title,
       completed: false,
     };
@@ -72,22 +78,15 @@ const Model = (() => {
     return id;
   }
 
-  // ── API: Toggle completed ────────────────────────────────
+  // ── Toggle completed (local) ─────────────────────────────
 
   async function toggleCompleted(id) {
     const todo = findById(id);
     if (!todo) throw new Error('Todo not found');
 
-    const newStatus = !todo.completed;
-    const response = await fetch(`${BASE_URL}/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ completed: newStatus }),
-    });
-    if (!response.ok) throw new Error('Failed to update todo');
-
-    // Update locally after success
-    todo.completed = newStatus;
+    // Flip the local completed flag; list placement is
+    // entirely driven by this boolean.
+    todo.completed = !todo.completed;
     return todo;
   }
 
@@ -113,6 +112,17 @@ const Model = (() => {
     const stored = localStorage.getItem('todos');
     if (stored) {
       todos = JSON.parse(stored);
+
+      // Ensure all loaded todos have unique IDs so actions
+      // like delete/toggle affect only the selected item.
+      const seen = new Set();
+      for (const t of todos) {
+        if (seen.has(t.id)) {
+          t.id = generateId();
+        }
+        seen.add(t.id);
+      }
+
       return true;
     }
     return false;
